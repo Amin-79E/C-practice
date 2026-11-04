@@ -49,18 +49,11 @@ int rec_binary_search(int arr[], int left, int right, int element, int *count_br
     return rec_binary_search(arr, left, mid - 1, element, count_br);
 }
 
-int binary_search(int arr[], int length, int element, int *count_b)
-{
-    return rec_binary_search(arr, 0, length - 1, element, count_b);
-}
-
 int seq_search(int arr[], int length, int element, int *count)
 {
     for (int i = 0; i < length; i++) {
         (*count)++;
-        if (arr[i] == element) {
-            return i;
-        }
+        if (arr[i] == element) return i;
     }
     return -1;
 }
