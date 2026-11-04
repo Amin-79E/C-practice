@@ -32,6 +32,27 @@ long long current_time_ns(void)
     return (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
 }
 
+int rec_binary_search(int arr[], int left, int right, int element, int *count_br)
+{
+    if (left > right) return -1;
+
+    (*count_br)++;
+
+    int mid = left + (right - left) / 2;
+
+    if (arr[mid] == element) return mid;
+
+    if (arr[mid] < element)
+        return binary_search_rec(arr, mid + 1, right, element, count_br);
+
+    return binary_search_rec(arr, left, mid - 1, element, count_br);
+}
+
+int binary_search(int arr[], int length, int element, int *count_b)
+{
+    return binary_search_rec(arr, 0, length - 1, element, count_b);
+}
+
 int seq_search(int arr[], int length, int element, int *count)
 {
     for (int i = 0; i < length; i++) {
