@@ -87,8 +87,7 @@ int main(void)
     int count_rec = 0;
     int count_b = 0;
     int count_br = 0;
-    int left,right = 0;
-
+    
     printf("Enter the number of elements in the array: ");
     do {
         if (scanf("%d", &n) != 1) { return 1; }
@@ -137,11 +136,11 @@ int main(void)
     printf("The iterative binary search took: %lld ns\n", end_b - start_b);
 
     long long start_br = current_time_ns();
-    int result_br = rec_binary_search(arr,left,right,element,&count_br);
+    int result_br = rec_binary_search(arr, 0, n - 1, element, &count_br);
     long long end_br = current_time_ns();
 
-    printf("Recuesive binary search: %d\n", result_br);
-    printf("The iterative binary search took: %lld ns\n", end_br - start_br);
+    printf("Recursive binary search: %d\n", result_br);
+    printf("The recursive binary search took: %lld ns\n", end_br - start_br);
 
 
     return 0;
