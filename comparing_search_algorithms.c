@@ -134,6 +134,13 @@ int main(void)
     printf("Iterative binary search: %d\n", result_b);
     printf("The iterative binary search took: %lld ns\n", end_b - start_b);
 
+    long long start_br = current_time_ns();
+    result_br = rec_binary_search(arr,left,right,element,&count_br)
+    long long end_br = current_time_ns();
+
+    printf("Recuesive binary search: %d\n", result_br);
+    printf("The iterative binary search took: %lld ns\n", end_br - start_br);
+
 
     return 0;
 }
