@@ -12,25 +12,20 @@ long long current_time_ns(void)
 int binary_search(int arr[], int length, int element, int *count_b)
 {
     int left = 0;
-    int right= 0;
+    int right = length - 1;
 
-    while(left<=right)
+    while (left <= right)
     {
-        *(count_b)++;
+        (*count_b)++;
 
-        int mid = left + (right - left)/2;
+        int mid = left + (right - left) / 2;
 
-        if(arr[mid]== element){
-            return mid;
-        }
+        if (arr[mid] == element) return mid;
 
-        if(arr[mid]< element){
-            left = mid+1;
-        }
-        else{
-            right = mid-1;
-        }
+        if (arr[mid] < element) left = mid + 1;
+        else right = mid - 1;
     }
+    return -1;
 }
 
 int rec_binary_search(int arr[], int left, int right, int element, int *count_br)
