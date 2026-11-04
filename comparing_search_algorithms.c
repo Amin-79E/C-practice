@@ -86,6 +86,7 @@ int main(void)
     int count = 0;
     int count_rec = 0;
     int count_b = 0;
+    int left,right = 0;
 
     printf("Enter the number of elements in the array: ");
     do {
