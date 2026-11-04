@@ -121,6 +121,7 @@ int main(void)
     long long end_b = current_time_ns();
 
     printf("Iterative binary search: %d\n", result_b);
+    printf("Iterative binary comparisons: %d\n", count_b);
     printf("The iterative binary search took: %lld ns\n", end_b - start_b);
 
     long long start_br = current_time_ns();
@@ -128,6 +129,7 @@ int main(void)
     long long end_br = current_time_ns();
 
     printf("Recursive binary search: %d\n", result_br);
+    printf("Recursive binary comparisons: %d\n", count_br);
     printf("The recursive binary search took: %lld ns\n", end_br - start_br);
 
 
