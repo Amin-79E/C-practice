@@ -82,10 +82,11 @@ int rec_seq_search(int arr[], int length, int element, int *count_rec, int index
 
 int main(void)
 {
-    int n, element, result, result_rec, result_b;
+    int n, element;
     int count = 0;
     int count_rec = 0;
     int count_b = 0;
+    int count_br = 0;
     int left,right = 0;
 
     printf("Enter the number of elements in the array: ");
@@ -108,7 +109,7 @@ int main(void)
     if (scanf("%d", &element) != 1) { return 1; }
 
     long long start = current_time_ns();
-    result = seq_search(arr, n, element, &count);
+    int result = seq_search(arr, n, element, &count);
     long long end = current_time_ns();
 
     if (result == -1) {
@@ -121,7 +122,7 @@ int main(void)
     printf("The seq search took: %lld ns\n", end - start);
 
     long long start_rec = current_time_ns();
-    result_rec = rec_seq_search(arr, n, element, &count_rec, 0);
+    int result_rec = rec_seq_search(arr, n, element, &count_rec, 0);
     long long end_rec = current_time_ns();
 
     printf("Recursive result: %d\n", result_rec);
@@ -129,14 +130,14 @@ int main(void)
     printf("The rec seq search took: %lld ns\n", end_rec - start_rec);
 
     long long start_b = current_time_ns();
-    result_b = binary_search(arr,n,element, &count_b);
+    int result_b = binary_search(arr,n,element, &count_b);
     long long end_b = current_time_ns();
 
     printf("Iterative binary search: %d\n", result_b);
     printf("The iterative binary search took: %lld ns\n", end_b - start_b);
 
     long long start_br = current_time_ns();
-    result_br = rec_binary_search(arr,left,right,element,&count_br)
+    int result_br = rec_binary_search(arr,left,right,element,&count_br);
     long long end_br = current_time_ns();
 
     printf("Recuesive binary search: %d\n", result_br);
