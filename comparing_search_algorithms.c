@@ -1,6 +1,14 @@
 #include <stdio.h>
 #include <time.h>
 
+
+long long current_time_ns(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}
+
 int binary_search(int arr[], int length, int element, int *count_b)
 {
     int left = 0;
@@ -23,13 +31,6 @@ int binary_search(int arr[], int length, int element, int *count_b)
             right = mid-1;
         }
     }
-}
-
-long long current_time_ns(void)
-{
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
 }
 
 int rec_binary_search(int arr[], int left, int right, int element, int *count_br)
