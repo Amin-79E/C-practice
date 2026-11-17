@@ -1,7 +1,7 @@
 int binarySearch(int arr[], int size, int target) {
  int left = 0;
  int right = size - 1;
- while (left <= right) { // Calculate middle
+ while (left <= right) { 
 
   int middle = left + (right - left) / 2; 
 
@@ -11,5 +11,5 @@ int binarySearch(int arr[], int size, int target) {
 
   else { left = middle + 1; } 
 }
- return -1; // Element not found
+ return -1;
 }
