@@ -2,7 +2,7 @@ int binarySearchRecursive(int arr[], int left, int right, int target) {
 
 if (left > right) { return -1; }
 
-int middle = left + (right - left) / 2;
+int middle = left + (right - left) /2;
 
 if (arr[middle] == target) { return middle;}
 
