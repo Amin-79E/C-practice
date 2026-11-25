@@ -30,13 +30,13 @@ int main(void)
 
       if(text[i] == '.' || text[i] == '!' || text[i] == '?' )
       {
-        capitalize = true;
+        capitalize =true;
       }
 
       i++;
     }
 
-    printf("The result: %s", text);
+    printf("The result is: %s", text);
 
     return 0;
 }
