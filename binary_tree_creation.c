@@ -29,6 +29,6 @@ IntBinaryTree binary_tree_create_leaf(int x){
 int main(void){
     IntBinaryTree t = binary_tree_create_tree(5, binary_tree_create_leaf(6), binary_tree_create_leaf(7));
 
-    printf("%d -> %d  , %d\n", t->info, t->childR->info, t->childL->info);
+    printf(" %d  \n%d    %d\n", t->info, t->childR->info, t->childL->info);
     return 0;
 }
