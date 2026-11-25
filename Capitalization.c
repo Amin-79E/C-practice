@@ -36,7 +36,7 @@ int main(void)
       i++;
     }
 
-    printf("Result: %s", text);
+    printf("The result: %s", text);
 
     return 0;
 }
